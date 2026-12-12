@@ -30,10 +30,17 @@ Tidak ada build step / dependency. Cukup upload isi folder ini ke hosting.
 
 ## Deploy ke pingwaves.ai.id
 
-**Opsi A — Cloudflare Pages (gratis, HTTPS otomatis)**
-1. Dashboard Cloudflare → Workers & Pages → Create → Pages → Upload assets.
-2. Upload seluruh isi folder ini.
-3. Custom domains → tambahkan `pingwaves.ai.id`, buat DNS record sesuai instruksi.
+Repo: <https://github.com/latiefahmad/pingwaves>
+
+**Opsi A — Cloudflare Pages via GitHub (disarankan, auto-deploy tiap push)**
+1. Dashboard Cloudflare → Workers & Pages → Create → Pages → Connect to Git.
+2. Pilih repo `latiefahmad/pingwaves`, production branch: `main`.
+3. Framework preset: **None**, Build command: *(kosongkan)*, Build output directory: `/`.
+4. Save and Deploy → situs live di `pingwaves.pages.dev`.
+5. Tab **Custom domains** → Set up a custom domain → `pingwaves.ai.id` (zona domain harus berada di akun Cloudflare yang sama; Cloudflare akan membuatkan record DNS-nya).
+
+Deploy manual alternatif (butuh login): `npx wrangler@4.77.0 login` lalu `npx wrangler@4.77.0 pages deploy . --project-name pingwaves --branch main`.
+Catatan: Wrangler terbaru (4.173+) butuh Node ≥ 22.19; di Node 22.17 pakai `wrangler@4.77.0` seperti di atas.
 
 **Opsi B — Hosting biasa (cPanel/hPanel)**
 1. Zip isi folder ini (jangan zip foldernya).
